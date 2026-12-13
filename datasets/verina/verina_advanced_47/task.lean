@@ -59,6 +59,9 @@ def mergeIntervals (intervals : List (Prod Int Int)) (h_precond : mergeIntervals
 @[reducible, simp]
 def mergeIntervals_postcond (intervals : List (Prod Int Int)) (result: List (Prod Int Int)) (h_precond : mergeIntervals_precond (intervals)) : Prop :=
   -- !benchmark @start postcond
+  -- Check that every output interval is well-formed (start ≤ end)
+  let validIntervals := result.all (fun (rs, re) => rs ≤ re)
+
   -- Check that all original intervals are covered by some result interval
   let covered := intervals.all (fun (s, e) =>
     result.any (fun (rs, re) => rs ≤ s ∧ e ≤ re))
@@ -78,7 +81,7 @@ def mergeIntervals_postcond (intervals : List (Prod Int Int)) (result: List (Pro
     (intervals.filter (fun (s, e) => rs ≤ s ∧ e ≤ re)).all (fun (s, _) =>
       s = rs ∨ intervals.any (fun (s2, e2) => rs ≤ s2 ∧ e2 ≤ re ∧ s2 < s ∧ e2 ≥ s)))
 
-  covered ∧ noOverlap result ∧ resultBounded ∧ noSpuriousMerge
+  validIntervals ∧ covered ∧ noOverlap result ∧ resultBounded ∧ noSpuriousMerge
   -- !benchmark @end postcond
 
 
