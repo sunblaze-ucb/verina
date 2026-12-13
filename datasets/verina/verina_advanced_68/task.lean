@@ -123,18 +123,23 @@ def runLengthEncoder_postcond (input : String) (result: String) (h_precond : run
           match cs with
           | [] => false -- Ending with character, no digits
           | d :: ds =>
-            if d.isDigit then
+            if d.isDigit && d != '0' then
               checkPairs ds true
             else
-              false -- No digit after character
+              false -- No positive leading digit after character
 
     checkPairs (chars result) false
 
-  -- Content validation
+  -- Content validation and maximal run-length compression
+  let pairs := parseEncodedString result
+  let rec noAdjacentSame : List (Char × Nat) → Bool
+    | [] | [_] => true
+    | (c1, _) :: (c2, n2) :: rest => (c1 != c2) && noAdjacentSame ((c2, n2) :: rest)
   let contentValid : Bool :=
-    let pairs := parseEncodedString result
     let expanded := pairs.flatMap (fun (c, n) => List.replicate n c)
-    expanded == chars input
+    expanded == chars input &&
+    pairs.all (fun (_, n) => n > 0) &&
+    noAdjacentSame pairs
 
   -- Empty check
   let nonEmptyValid : Bool :=

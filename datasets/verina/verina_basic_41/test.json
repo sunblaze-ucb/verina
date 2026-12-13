@@ -52,5 +52,14 @@
         "unexpected": [
             true
         ]
+    },
+    {
+        "input": {
+            "a": "#[]"
+        },
+        "expected": true,
+        "unexpected": [
+            false
+        ]
     }
 ]

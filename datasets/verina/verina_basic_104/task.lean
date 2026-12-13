@@ -56,7 +56,7 @@ def find? {K V : Type} [BEq K] [BEq V] (m : Map K V) (k : K) : Option V :=
 @[reducible, simp]
 def update_map_postcond (m1 : Map Int Int) (m2 : Map Int Int) (result: Map Int Int) (h_precond : update_map_precond (m1) (m2)) : Prop :=
   -- !benchmark @start postcond
-  List.Pairwise (fun a b => a.1 ≤ b.1) result.entries ∧
+  List.Pairwise (fun a b => a.1 < b.1) result.entries ∧
   m2.entries.all (fun x => find? result x.1 = some x.2) ∧
   m1.entries.all (fun x =>
     match find? m2 x.1 with

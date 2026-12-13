@@ -79,6 +79,7 @@ def findExponents (n : Nat) (primes : List Nat) (h_precond : findExponents_preco
 def findExponents_postcond (n : Nat) (primes : List Nat) (result: List (Nat × Nat)) (h_precond : findExponents_precond (n) (primes)) : Prop :=
   -- !benchmark @start postcond
   (n = result.foldl (fun acc (p, e) => acc * p ^ e) 1) ∧
+  List.Nodup (result.map Prod.fst) ∧
   result.all (fun (p, _) => p ∈ primes) ∧
   primes.all (fun p => result.any (fun pair => pair.1 = p))
   -- !benchmark @end postcond

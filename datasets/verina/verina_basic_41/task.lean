@@ -13,7 +13,7 @@
 @[reducible, simp]
 def hasOnlyOneDistinctElement_precond (a : Array Int) : Prop :=
   -- !benchmark @start precond
-  a.size > 0
+  True
   -- !benchmark @end precond
 
 

@@ -7,7 +7,10 @@
         "unexpected": [
             "a3b3",
             "a3b3c2x",
-            "abc"
+            "abc",
+            "a1a1a1b3c2",
+            "z0a3b3c2",
+            "a03b3c2"
         ]
     },
     {
@@ -29,7 +32,10 @@
         "unexpected": [
             "a4",
             "a6",
-            "a"
+            "a",
+            "a2a3",
+            "z0a5",
+            "a05"
         ]
     },
     {
